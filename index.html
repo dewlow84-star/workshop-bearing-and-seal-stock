@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop Bearing and Oil Seal Stock</title>
+  <link rel="icon" type="image/jpeg" href="assets/real_ball_bearing.jpg">
+  <meta name="description" content="Sistem warehouse inventory Workshop Bearing and Oil Seal Stock dengan klasifikasi otomatis standar internasional ISO/DIN/JIS, pelacakan barang masuk dan keluar, serta catatan pemakaian mesin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== HEADER & COLORFUL REAL-PHOTO NAVBAR ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand-btn" onclick="switchTab('home')" aria-label="Ke laman Home">
+        <div class="brand-photo">
+          <img src="assets/real_ball_bearing.jpg" alt="Ball Bearing">
+        </div>
+        <div>
+          <span class="brand-title">Workshop <span>Bearing &amp; Oil Seal</span> Stock</span>
+          <span class="brand-sub">Warehouse Inventory System</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navbar: Real Photography Thumbnails (No Animations/Cartoons) -->
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-btn active" data-nav="home" onclick="switchTab('home')">
+          <span class="nav-thumb"><img src="assets/bearing_hero.jpg" alt="Home"></span>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="dashboard" onclick="switchTab('dashboard')">
+          <span class="nav-thumb"><img src="assets/real_warehouse_log.jpg" alt="Dashboard"></span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="bearing" onclick="switchTab('bearing')">
+          <span class="nav-thumb"><img src="assets/real_ball_bearing.jpg" alt="Stock Bearing"></span>
+          <span>Bearing</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="seal" onclick="switchTab('seal')">
+          <span class="nav-thumb"><img src="assets/real_oil_seal.jpg" alt="Stock Oil Seal"></span>
+          <span>Oil Seal</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="types" onclick="switchTab('types')">
+          <span class="nav-thumb"><img src="assets/real_roller_bearing.jpg" alt="Tipe Bearing"></span>
+          <span>Tipe ISO</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="history" onclick="switchTab('history')">
+          <span class="nav-thumb"><img src="assets/real_warehouse_log.jpg" alt="History"></span>
+          <span>Log Gudang</span>
+        </button>
+      </nav>
+
+      <!-- Sync Status & Quick Add -->
+      <div class="header-actions">
+        <button type="button" class="sync-pill" onclick="openSettingsModal()" title="Pengaturan Sinkronisasi Cloud & Data">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span id="sync-text" class="sync-label-text">Memuat...</span>
+        </button>
+        <button type="button" class="btn btn-bearing btn-sm" onclick="openNewItemModal('bearing')">
+          + Tambah Stok
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE BOTTOM NAV (REAL PHOTO THUMBNAILS) ==================== -->
+  <nav class="mobile-nav" aria-label="Navigasi Mobile">
+    <div class="mobile-nav-grid">
+      <button type="button" class="mob-nav-btn active" data-mob-nav="home" onclick="switchTab('home')">
+        <span class="mob-nav-thumb"><img src="assets/bearing_hero.jpg" alt="Home"></span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-nav="dashboard" onclick="switchTab('dashboard')">
+        <span class="mob-nav-thumb"><img src="assets/real_warehouse_log.jpg" alt="Dashboard"></span>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-nav="bearing" onclick="switchTab('bearing')">
+        <span class="mob-nav-thumb"><img src="assets/real_ball_bearing.jpg" alt="Bearing"></span>
+        <span>Bearing</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-nav="seal" onclick="switchTab('seal')">
+        <span class="mob-nav-thumb"><img src="assets/real_oil_seal.jpg" alt="Oil Seal"></span>
+        <span>Oil Seal</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-nav="types" onclick="switchTab('types')">
+        <span class="mob-nav-thumb"><img src="assets/real_roller_bearing.jpg" alt="Tipe ISO"></span>
+        <span>Tipe ISO</span>
+      </button>
+      <button type="button" class="mob-nav-btn" data-mob-nav="history" onclick="switchTab('history')">
+        <span class="mob-nav-thumb"><img src="assets/real_warehouse_log.jpg" alt="Log"></span>
+        <span>Log</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ==================== VIEW 1: HOME ==================== -->
+      <section id="view-home" class="view-section">
+        <!-- Hero Banner with Real Workshop Bearing & Oil Seal Photography -->
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-eyebrow">Workshop Bearing and Oil Seal Stock</span>
+            <h1 class="hero-title">
+              <span class="accent-bearing">Bearing</span> dan <span class="accent-seal">Oil Seal</span>
+            </h1>
+            <p class="hero-desc">
+              Sistem manajemen gudang spare part untuk memantau stok masuk dan keluar secara akurat. Setiap kode bearing otomatis dipisahkan berdasarkan tipe standar internasional (ISO / DIN / JIS), lengkap dengan catatan lokasi pemakaian mesin dan jumlah yang dipakai.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-bearing" onclick="switchTab('dashboard')">Buka Dashboard Gudang</button>
+              <button type="button" class="btn btn-seal" onclick="openNewItemModal('bearing')">+ Input Barang Baru</button>
+              <button type="button" class="btn btn-glass" onclick="openSettingsModal()">Sinkronisasi &amp; Backup</button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="assets/bearing_hero.jpg" alt="Koleksi asli Ball Bearing, Tapered Roller Bearing, Spherical Roller Bearing, dan Oil Seal workshop">
+            <div class="hero-media-caption">
+              <span>Ball • Tapered • Spherical • Cylindrical Roller</span>
+              <span>NBR &amp; Viton Double-Lip Oil Seal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Real-Photo Category Showcase -->
+        <div class="home-showcase-grid">
+          <button type="button" class="photo-feature-card bearing-card" onclick="switchTab('bearing')">
+            <div class="photo-feature-img">
+              <img src="assets/real_ball_bearing.jpg" alt="Foto asli Deep Groove Ball Bearing">
+            </div>
+            <div class="photo-feature-body">
+              <span class="photo-feature-tag">Standar ISO / DIN / JIS</span>
+              <h2>Bearing</h2>
+              <p>Otomatis terpisah per tipe: Ball Bearing, Angular Contact, Spherical Roller, Tapered Roller, Cylindrical, Needle, Pillow Block, dll.</p>
+              <div class="photo-feature-stat">
+                <strong id="home-bearing-qty">0 ea</strong>
+                <span id="home-bearing-types">0 tipe aktif</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="photo-feature-card seal-card" onclick="switchTab('seal')">
+            <div class="photo-feature-img">
+              <img src="assets/real_oil_seal.jpg" alt="Foto asli Oil Seal TC NBR dan Viton FKM">
+            </div>
+            <div class="photo-feature-body">
+              <span class="photo-feature-tag">NBR • Viton • Hydraulic</span>
+              <h2>Oil Seal</h2>
+              <p>Terpisah per jenis penyekat: TC Double Lip, SC Single Lip, TB Metal Case, Viton/FKM, Hydraulic Seal, O-Ring, dan Mechanical Seal.</p>
+              <div class="photo-feature-stat">
+                <strong id="home-seal-qty">0 ea</strong>
+                <span id="home-seal-sku">0 SKU tersedia</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Quick Warehouse KPI Overview -->
+        <div class="kpi-grid">
+          <button type="button" class="kpi-card theme-blue" onclick="switchTab('dashboard')">
+            <span class="kpi-label">Total Jenis Spare Part</span>
+            <span class="kpi-value" id="home-total-sku">0</span>
+            <span class="kpi-meta">Bearing dan Oil Seal terdaftar</span>
+          </button>
+          <button type="button" class="kpi-card theme-orange" onclick="switchTab('types')">
+            <span class="kpi-label">Katalog Tipe Bearing</span>
+            <span class="kpi-value">14+</span>
+            <span class="kpi-meta">Deteksi kode ISO otomatis</span>
+          </button>
+          <button type="button" class="kpi-card theme-emerald" onclick="switchTab('history')">
+            <span class="kpi-label">Log Masuk &amp; Keluar</span>
+            <span class="kpi-value" id="home-history-count">0</span>
+            <span class="kpi-meta">Lacak pemakaian mesin &amp; qty</span>
+          </button>
+          <button type="button" class="kpi-card theme-rose" onclick="switchTab('dashboard'); setLowStockFilter()">
+            <span class="kpi-label">Perlu Restock</span>
+            <span class="kpi-value" id="home-low-stock">0</span>
+            <span class="kpi-meta">Stok di bawah batas minimum</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: DASHBOARD (ALL STOCK) ==================== -->
+      <section id="view-dashboard" class="view-section hidden">
+        <div class="section-banner banner-dashboard">
+          <div class="banner-photo"><img src="assets/real_warehouse_log.jpg" alt="Rak gudang spare part"></div>
+          <div class="banner-copy">
+            <h2>Dashboard Semua Stok</h2>
+            <p>Ringkasan lengkap inventaris Bearing dan Oil Seal. Tambah, edit, hapus item (termasuk data bawaan), serta catat barang masuk dan keluar ke mesin.</p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-glass btn-sm" onclick="exportStockCSV()">Export CSV</button>
+            <button type="button" class="btn btn-glass btn-sm" onclick="openSettingsModal()">Sync &amp; Reset</button>
+            <button type="button" class="btn btn-bearing btn-sm" onclick="openNewItemModal('bearing')">+ Item Baru</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card theme-slate">
+            <span class="kpi-label">Total SKU</span>
+            <span class="kpi-value" id="stat-total-sku">0</span>
+            <span class="kpi-meta">Jenis item terdaftar</span>
+          </div>
+          <div class="kpi-card theme-orange">
+            <span class="kpi-label">Stok Bearing</span>
+            <span class="kpi-value" id="stat-bearing-qty">0 ea</span>
+            <span class="kpi-meta" id="stat-bearing-sku">0 SKU bearing</span>
+          </div>
+          <div class="kpi-card theme-cyan">
+            <span class="kpi-label">Stok Oil Seal</span>
+            <span class="kpi-value" id="stat-seal-qty">0 ea</span>
+            <span class="kpi-meta" id="stat-seal-sku">0 SKU oil seal</span>
+          </div>
+          <div class="kpi-card theme-rose">
+            <span class="kpi-label">Stok Menipis / Habis</span>
+            <span class="kpi-value" id="stat-low-stock">0</span>
+            <span class="kpi-meta">Di bawah / sama min. stok</span>
+          </div>
+        </div>
+
+        <!-- Filter Panel -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Filter Pencarian Stok</h3>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="resetFilter('dash')">Reset Filter</button>
+          </div>
+          <div class="filter-grid cols-5">
+            <select id="dash-filter-category" class="select" onchange="renderDashboard()">
+              <option value="">Semua Kategori</option>
+              <option value="bearing">Bearing</option>
+              <option value="seal">Oil Seal</option>
+            </select>
+            <select id="dash-filter-type" class="select" onchange="renderDashboard()">
+              <option value="">Semua Tipe (ISO / Seal)</option>
+            </select>
+            <input type="text" id="dash-filter-query" class="input" oninput="renderDashboard()" placeholder="Cari merk, kode (6207, 70-100-12)...">
+            <input type="text" id="dash-filter-location" class="input" oninput="renderDashboard()" placeholder="Filter lokasi rak (A1, B2)...">
+            <select id="dash-filter-status" class="select" onchange="renderDashboard()">
+              <option value="">Semua Status Stok</option>
+              <option value="low">Menipis / Habis</option>
+              <option value="empty">Habis (0 ea)</option>
+              <option value="ok">Aman</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Desktop Table -->
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Tipe (Auto ISO)</th>
+                  <th>Merk</th>
+                  <th>Kode Part</th>
+                  <th>Qty / Min</th>
+                  <th>Lokasi Rak</th>
+                  <th class="actions-cell">Aksi Gudang</th>
+                </tr>
+              </thead>
+              <tbody id="dash-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div id="dash-mobile-list" class="mobile-card-list"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: STOCK BEARING (SEPARATED BY ISO TYPE) ==================== -->
+      <section id="view-bearing" class="view-section hidden">
+        <div class="section-banner banner-bearing">
+          <div class="banner-photo"><img src="assets/real_ball_bearing.jpg" alt="Ball Bearing Chrome Steel"></div>
+          <div class="banner-copy">
+            <h2>Stock Bearing (Per Tipe ISO)</h2>
+            <p>Setiap kode bearing (mis. 6207, 22212, 30205, NU206, UCP208, HK2020) otomatis dikelompokkan sesuai tipe standar internasional.</p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-glass btn-sm" onclick="switchTab('types')">Cek Kode ISO</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openNewItemModal('bearing')">+ Tambah Bearing</button>
+          </div>
+        </div>
+
+        <!-- Type Filter Chips -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Filter Berdasarkan Tipe Bearing</h3>
+            <div class="view-toggle">
+              <button type="button" id="bearing-view-grouped" class="active" onclick="setBearingViewMode('grouped')">Kelompok Tipe</button>
+              <button type="button" id="bearing-view-flat" onclick="setBearingViewMode('flat')">Tabel Gabung</button>
+            </div>
+          </div>
+          <div id="bearing-type-chips" class="chip-bar" style="margin-bottom: 14px;"></div>
+          <div class="filter-grid cols-3">
+            <input type="text" id="bearing-filter-brand" class="input" oninput="renderBearingView()" placeholder="Filter Merk (SKF, FAG, NSK, NTN, KOYO)...">
+            <input type="text" id="bearing-filter-code" class="input mono" oninput="renderBearingView()" placeholder="Filter Kode Bearing (6207, 6310, 22212)...">
+            <input type="text" id="bearing-filter-location" class="input" oninput="renderBearingView()" placeholder="Filter Lokasi Rak (Rak A1)...">
+          </div>
+        </div>
+
+        <!-- Grouped / Flat Bearing Container -->
+        <div id="bearing-content" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: STOCK OIL SEAL (SEPARATED BY TYPE) ==================== -->
+      <section id="view-seal" class="view-section hidden">
+        <div class="section-banner banner-seal">
+          <div class="banner-photo"><img src="assets/real_oil_seal.jpg" alt="Radial Shaft Oil Seal"></div>
+          <div class="banner-copy">
+            <h2>Stock Oil Seal</h2>
+            <p>Inventaris penyekat poros &amp; hidrolik terpisah per jenis: TC Double Lip, SC Single Lip, TB Metal Case, Viton/FKM, O-Ring, dan Mechanical Seal.</p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-bearing btn-sm" onclick="openNewItemModal('seal')">+ Tambah Oil Seal</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Filter Berdasarkan Tipe Oil Seal</h3>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="resetFilter('seal')">Reset Filter</button>
+          </div>
+          <div id="seal-type-chips" class="chip-bar" style="margin-bottom: 14px;"></div>
+          <div class="filter-grid cols-3">
+            <input type="text" id="seal-filter-brand" class="input" oninput="renderSealView()" placeholder="Filter Merk (NOK, Corteco, SKF, TTO)...">
+            <input type="text" id="seal-filter-code" class="input mono" oninput="renderSealView()" placeholder="Filter Kode / Ukuran (70-100-12, 35x52x8)...">
+            <input type="text" id="seal-filter-location" class="input" oninput="renderSealView()" placeholder="Filter Lokasi Rak (Rak B1)...">
+          </div>
+        </div>
+
+        <div id="seal-content" style="display:flex; flex-direction:column; gap:16px;"></div>
+      </section>
+
+      <!-- ==================== VIEW 5: KATALOG TIPE BEARING INTERNASIONAL ==================== -->
+      <section id="view-types" class="view-section hidden">
+        <div class="section-banner banner-types">
+          <div class="banner-photo"><img src="assets/real_roller_bearing.jpg" alt="Spherical & Tapered Roller Bearing"></div>
+          <div class="banner-copy">
+            <h2>Klasifikasi Tipe Bearing Standar Internasional</h2>
+            <p>Uji deteksi kode bearing ISO / DIN / JIS / ABMA secara instan — ketik kode apa saja untuk melihat tipe bearing, estimasi diameter dalam (bore), dan arti suffix.</p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-glass btn-sm" onclick="openNewItemModal('bearing')">+ Input ke Stok</button>
+          </div>
+        </div>
+
+        <!-- Live Interactive Bearing Code Checker -->
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Cek Kode Bearing Otomatis (ISO / DIN / JIS)</h3>
+          </div>
+          <div class="filter-grid cols-2" style="align-items: start;">
+            <div class="field-group">
+              <label for="checker-input" class="field-label">Ketik Kode Bearing</label>
+              <input type="text" id="checker-input" class="input mono" oninput="runCodeChecker()" placeholder="Contoh: 6207-2RS, 22212 EK, 30205, NU206, UCP208, 51105, HK2020, LM20UU">
+              <div class="chip-bar" style="margin-top:6px;">
+                <button type="button" class="type-chip" onclick="testSampleCode('6207-2RS C3')">6207-2RS C3</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('7205 BECBP')">7205</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('22212 E')">22212 E</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('30205')">30205</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('3205')">3205</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('NU206')">NU206</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('UCP208')">UCP208</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('HK2020')">HK2020</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('51106')">51106</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('GE25ES')">GE25ES</button>
+                <button type="button" class="type-chip" onclick="testSampleCode('LM20UU')">LM20UU</button>
+              </div>
+            </div>
+            <div id="checker-result" class="detect-box">
+              <div class="detect-box-head">
+                <span>Hasil Deteksi Standar Internasional</span>
+              </div>
+              <div class="detect-box-main">Ketik kode bearing di sebelah kiri</div>
+              <div class="detect-meta-row">
+                <span class="detect-meta-pill">Mis. 6207 → Ball Bearing (Bore 35 mm)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid of All International Bearing Types -->
+        <div id="types-catalog-grid" class="types-grid"></div>
+      </section>
+
+      <!-- ==================== VIEW 6: HISTORY / LOG GUDANG ==================== -->
+      <section id="view-history" class="view-section hidden">
+        <div class="section-banner banner-history">
+          <div class="banner-photo"><img src="assets/real_warehouse_log.jpg" alt="Log Warehouse Sparepart"></div>
+          <div class="banner-copy">
+            <h2>Log Warehouse — Barang Masuk &amp; Keluar</h2>
+            <p>Lacak seluruh mutasi spare part: kapan masuk, kapan keluar, digunakan di mesin/area mana, berapa yang dipakai, dan siapa teknisi/PIC-nya.</p>
+          </div>
+          <div class="banner-actions">
+            <button type="button" class="btn btn-glass btn-sm" onclick="window.print()">Cetak Laporan</button>
+            <button type="button" class="btn btn-bearing btn-sm" onclick="exportHistoryCSV()">Export CSV Log</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title">Filter Riwayat Mutasi Gudang</h3>
+            <button type="button" class="btn btn-subtle btn-sm" onclick="resetFilter('history')">Tampilkan Semua</button>
+          </div>
+          <div class="filter-grid cols-5">
+            <input type="month" id="history-filter-month" class="input" onchange="renderHistory()" title="Pilih Bulan">
+            <select id="history-filter-type" class="select" onchange="renderHistory()">
+              <option value="">Semua Mutasi</option>
+              <option value="IN">Barang Masuk (+)</option>
+              <option value="OUT">Barang Keluar / Dipakai (-)</option>
+            </select>
+            <select id="history-filter-cat" class="select" onchange="renderHistory()">
+              <option value="">Semua Kategori</option>
+              <option value="bearing">Bearing</option>
+              <option value="seal">Oil Seal</option>
+            </select>
+            <input type="text" id="history-filter-query" class="input" oninput="renderHistory()" placeholder="Cari kode, merk, PIC...">
+            <input type="text" id="history-filter-used" class="input" oninput="renderHistory()" placeholder="Cari lokasi pemakaian / mesin...">
+          </div>
+        </div>
+
+        <div class="usage-summary-grid">
+          <div class="kpi-card theme-slate">
+            <span class="kpi-label">Total Transaksi Log</span>
+            <span class="kpi-value" id="hist-stat-count">0</span>
+            <span class="kpi-meta">Sesuai filter aktif</span>
+          </div>
+          <div class="kpi-card theme-emerald">
+            <span class="kpi-label">Total Barang Masuk</span>
+            <span class="kpi-value" id="hist-stat-in">+0 ea</span>
+            <span class="kpi-meta">Restock / penerimaan</span>
+          </div>
+          <div class="kpi-card theme-rose">
+            <span class="kpi-label">Total Barang Keluar / Dipakai</span>
+            <span class="kpi-value" id="hist-stat-out">-0 ea</span>
+            <span class="kpi-meta">Terpakai di mesin / unit</span>
+          </div>
+        </div>
+
+        <!-- Top Usage Destinations -->
+        <div class="panel" id="usage-rank-panel">
+          <div class="panel-header" style="margin-bottom:10px;">
+            <h3 class="panel-title">Ringkasan Area / Mesin Pemakaian Terbanyak</h3>
+          </div>
+          <div id="usage-rank-list" class="usage-rank-list"></div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                  <th>Kategori &amp; Tipe</th>
+                  <th>Merk &amp; Kode</th>
+                  <th>Jumlah</th>
+                  <th>Sisa Stok</th>
+                  <th>Digunakan Di Mana / Sumber</th>
+                  <th>Posisi &amp; PIC</th>
+                  <th>Catatan / WO</th>
+                  <th class="actions-cell">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="history-mobile-list" class="mobile-card-list"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Workshop Bearing and Oil Seal Stock</strong> — Warehouse Inventory System</span>
+      <span id="footer-sync-info">Standar klasifikasi ISO 15 / DIN 625 / JIS B 1513 / ABMA</span>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: TAMBAH / EDIT ITEM ==================== -->
+  <div id="modal-item" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="item-modal-title">Tambah Item Baru</h3>
+          <p id="item-modal-sub">Tipe bearing &amp; ukuran oil seal terdeteksi otomatis saat mengetik kode</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-item')" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="form-item" class="form-grid" onsubmit="handleSaveItem(event)">
+        <input type="hidden" id="item-edit-id">
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="item-category">Kategori</label>
+            <select id="item-category" class="select" required onchange="onItemCategoryChange()">
+              <option value="bearing">Bearing</option>
+              <option value="seal">Oil Seal</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="item-brand">Merk</label>
+            <input type="text" id="item-brand" class="input" required list="brand-suggestions" placeholder="SKF, FAG, NSK, NOK, TC" oninput="updateLiveDetection()">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="item-code">Kode Bearing / Oil Seal</label>
+          <input type="text" id="item-code" class="input mono" required placeholder="Contoh: 6207, 22212 E, 30205, NU206, atau 70-100-12" oninput="updateLiveDetection()">
+        </div>
+
+        <!-- Live Auto-Classification Box -->
+        <div id="item-detect-box" class="detect-box">
+          <div class="detect-box-head">
+            <span id="item-detect-status">Deteksi Otomatis ISO</span>
+            <span id="item-detect-series" class="mono"></span>
+          </div>
+          <div id="item-detect-main" class="detect-box-main">Ketik kode untuk mendeteksi tipe secara otomatis</div>
+          <div id="item-detect-meta" class="detect-meta-row"></div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="item-type">Tipe Bearing / Oil Seal (Otomatis, dapat diubah manual)</label>
+          <select id="item-type" class="select" required onchange="markManualTypeOverride()"></select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="item-qty" id="item-qty-label">Qty Awal (ea)</label>
+            <input type="number" id="item-qty" class="input mono" required min="0" value="1">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="item-min-qty">Batas Min. Stok (Alert)</label>
+            <input type="number" id="item-min-qty" class="input mono" required min="0" value="2">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="item-location">Lokasi Rak Gudang</label>
+            <input type="text" id="item-location" class="input" required list="rack-suggestions" placeholder="Contoh: Rak A1">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="item-note">Catatan / Spesifikasi</label>
+            <input type="text" id="item-note" class="input" placeholder="Opsional: stok awal, ukuran, dll.">
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-subtle" onclick="closeModal('modal-item')">Batal</button>
+          <button type="submit" id="item-submit-btn" class="btn btn-bearing">Simpan ke Stok</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TRANSAKSI MASUK / KELUAR ==================== -->
+  <div id="modal-transaction" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="tx-modal-title">Transaksi Gudang</h3>
+          <p id="tx-modal-sub">Catat mutasi stok masuk atau keluar beserta tujuan pemakaian</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-transaction')" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="form-transaction" class="form-grid" onsubmit="handleTransactionSubmit(event)">
+        <input type="hidden" id="tx-item-id">
+        <input type="hidden" id="tx-type">
+
+        <div class="modal-item-summary">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span id="tx-item-badge" class="badge badge-bearing">Bearing</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">Stok saat ini: <strong id="tx-current-qty" class="mono" style="color:var(--text-main);">0 ea</strong></span>
+          </div>
+          <strong id="tx-item-name" class="mono" style="font-size:1.05rem; margin-top:4px;">SKF 6207</strong>
+          <span id="tx-item-typename" style="font-size:0.76rem; color:var(--text-secondary);">Ball Bearing (Deep Groove)</span>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="tx-date">Tanggal Transaksi</label>
+            <input type="date" id="tx-date" class="input" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="tx-qty" id="tx-qty-label">Berapa yang Dipakai (ea)</label>
+            <input type="number" id="tx-qty" class="input mono" required min="1" value="1">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="tx-used-where" id="tx-used-where-label">Digunakan Di Mana (Mesin / Unit / Area) *</label>
+          <input type="text" id="tx-used-where" class="input" required list="machine-suggestions" placeholder="Contoh: Motor Conveyor #1, Pompa Air P-101, Gearbox Crusher">
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group" id="tx-position-group">
+            <label class="field-label" for="tx-position">Bagian / Posisi (Opsional)</label>
+            <input type="text" id="tx-position" class="input" placeholder="Contoh: DE (Depan) / NDE / Shaft">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="tx-pic">Teknisi / PIC (Opsional)</label>
+            <input type="text" id="tx-pic" class="input" list="pic-suggestions" placeholder="Nama teknisi / penerima">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="tx-note">Catatan / No. Work Order / No. PO</label>
+          <input type="text" id="tx-note" class="input" placeholder="Contoh: WO-2026-014 — bearing bunyi kasar / PO-442">
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn btn-subtle" onclick="closeModal('modal-transaction')">Batal</button>
+          <button type="submit" id="tx-submit-btn" class="btn btn-out">Simpan Barang Keluar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT RIWAYAT ==================== -->
+  <div id="modal-edit-history" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3>Edit Log Mutasi Gudang</h3>
+          <p>Perubahan jumlah otomatis menyesuaikan sisa stok item terkait</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-edit-history')" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="form-edit-history" class="form-grid" onsubmit="handleEditHistorySubmit(event)">
+        <input type="hidden" id="edit-hist-id">
+        <div class="modal-item-summary">
+          <span id="edit-hist-type" class="badge badge-out">Barang Keluar</span>
+          <strong id="edit-hist-title" class="mono" style="font-size:1rem; margin-top:4px;">FAG 6310</strong>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="edit-hist-date">Tanggal</label>
+            <input type="date" id="edit-hist-date" class="input" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="edit-hist-qty">Jumlah (ea)</label>
+            <input type="number" id="edit-hist-qty" class="input mono" required min="1">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="edit-hist-used-where">Digunakan Di Mana / Sumber</label>
+          <input type="text" id="edit-hist-used-where" class="input" required list="machine-suggestions">
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="edit-hist-position">Bagian / Posisi</label>
+            <input type="text" id="edit-hist-position" class="input">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="edit-hist-pic">Teknisi / PIC</label>
+            <input type="text" id="edit-hist-pic" class="input">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="edit-hist-note">Catatan / No. WO / PO</label>
+          <input type="text" id="edit-hist-note" class="input">
+        </div>
+
+        <div class="modal-foot split">
+          <button type="button" class="btn btn-danger-outline" onclick="handleDeleteHistory()">Hapus Log</button>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-subtle" onclick="closeModal('modal-edit-history')">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HAPUS ITEM (TERMASUK DATA DEFAULT) ==================== -->
+  <div id="modal-delete-item" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <div>
+          <h3>Hapus Item dari Stok</h3>
+          <p>Data yang dihapus (termasuk data default) tidak akan muncul kembali</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-delete-item')" aria-label="Tutup">✕</button>
+      </div>
+      <input type="hidden" id="delete-item-id">
+      <div class="modal-item-summary">
+        <strong id="delete-item-name" class="mono" style="font-size:1.05rem;">FAG 6310</strong>
+        <span id="delete-item-info" style="font-size:0.78rem; color:var(--text-secondary);"></span>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="delete-item-with-history">
+        <span>Hapus juga seluruh riwayat transaksi masuk/keluar milik item ini</span>
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-subtle" onclick="closeModal('modal-delete-item')">Batal</button>
+        <button type="button" class="btn btn-out" onclick="confirmDeleteItem()">Ya, Hapus Permanen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PENGATURAN SINKRONISASI CLOUD & BACKUP ==================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <h3>Sinkronisasi Bersama, Backup &amp; Reset Data</h3>
+          <p>Agar semua orang yang membuka web Netlify melihat kondisi stok yang sama persis</p>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('modal-settings')" aria-label="Tutup">✕</button>
+      </div>
+
+      <div id="settings-status-banner" class="callout-info">
+        Status saat ini: <strong id="settings-sync-detail">Memeriksa koneksi...</strong>
+      </div>
+
+      <!-- Cloud Sync Configuration (Firebase OR JSONBin) -->
+      <div class="settings-box">
+        <strong style="font-size:0.86rem;">1. Database Bersama (Opsional jika tidak memakai Netlify Blobs)</strong>
+        <p style="margin:0; font-size:0.77rem; color:var(--text-secondary);">
+          Saat folder ini di-deploy lewat GitHub / Netlify CLI, backend <code>/.netlify/functions/inventory</code> (Netlify Blobs) otomatis aktif tanpa konfigurasi apa pun.
+          Jika memakai drag-and-drop Netlify Drop statis, Anda bisa menempelkan konfigurasi <strong>Firebase Firestore</strong> atau <strong>JSONBin.io</strong> di bawah (atau langsung di <code>app.js</code> agar permanen untuk semua pengunjung).
+        </p>
+        <div class="field-group">
+          <label class="field-label" for="sync-mode-select">Mode Penyimpanan</label>
+          <select id="sync-mode-select" class="select" onchange="toggleSyncConfigFields()">
+            <option value="auto">Otomatis (Netlify Blobs → Cloud Config → Lokal)</option>
+            <option value="jsonbin">JSONBin.io (Shared Bin)</option>
+            <option value="local">Hanya Lokal Browser Ini</option>
+          </select>
+        </div>
+        <div id="jsonbin-config-fields" class="form-row-2 hidden">
+          <div class="field-group">
+            <label class="field-label" for="cfg-jsonbin-id">JSONBin Bin ID</label>
+            <input type="text" id="cfg-jsonbin-id" class="input mono" placeholder="Contoh: 67abc123456789...">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="cfg-jsonbin-key">JSONBin Master/Access Key</label>
+            <input type="password" id="cfg-jsonbin-key" class="input mono" placeholder="$2a$10$...">
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveSyncSettings()">Simpan &amp; Sinkronkan</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="forceRefreshFromServer()">Muat Ulang dari Server</button>
+        </div>
+      </div>
+
+      <!-- Export / Import / Default Snapshot -->
+      <div class="settings-box">
+        <strong style="font-size:0.86rem;">2. Backup JSON &amp; Kunci Data Default Bersama</strong>
+        <p style="margin:0; font-size:0.77rem; color:var(--text-secondary);">
+          Download file <code>default-stock.json</code> lalu letakkan di folder yang sama dengan <code>index.html</code> saat upload ke Netlify agar stok awal untuk setiap pengunjung baru langsung sesuai setting Anda.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-in btn-sm" onclick="downloadDefaultStockJson()">Download default-stock.json</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="exportBackupJson()">Export Backup (.json)</button>
+          <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+            Import Backup (.json)
+            <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="handleImportBackupJson(event)">
+          </label>
+        </div>
+      </div>
+
+      <!-- Danger Zone: Clear or Reset -->
+      <div class="settings-box" style="border-color:#fecaca; background:#fef2f2;">
+        <strong style="font-size:0.86rem; color:#991b1b;">3. Hapus Semua Data / Reset Data Contoh</strong>
+        <p style="margin:0; font-size:0.77rem; color:#7f1d1d;">
+          Gunakan tombol di bawah bila Anda ingin mengosongkan seluruh stok dari nol atau mengembalikan contoh awal (FAG 6310, SKF 6207, 22212, 30205, TC 70-100-12).
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-out btn-sm" onclick="confirmClearAllData()">Kosongkan Semua Stok &amp; Log</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="confirmResetDemoData()">Reset ke Data Contoh</button>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-subtle" onclick="closeModal('modal-settings')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTOCOMPLETE DATALISTS ==================== -->
+  <datalist id="brand-suggestions">
+    <option value="SKF"></option>
+    <option value="FAG"></option>
+    <option value="NSK"></option>
+    <option value="NTN"></option>
+    <option value="KOYO"></option>
+    <option value="TIMKEN"></option>
+    <option value="INA"></option>
+    <option value="IKO"></option>
+    <option value="FYH"></option>
+    <option value="ASAHI"></option>
+    <option value="NOK"></option>
+    <option value="TC"></option>
+    <option value="CORTECO"></option>
+    <option value="TTO"></option>
+    <option value="VALQUA"></option>
+    <option value="EAGLEBURGMANN"></option>
+  </datalist>
+
+  <datalist id="rack-suggestions">
+    <option value="Rak A1"></option>
+    <option value="Rak A2"></option>
+    <option value="Rak A3"></option>
+    <option value="Rak B1"></option>
+    <option value="Rak B2"></option>
+    <option value="Rak C1"></option>
+    <option value="Rak C2"></option>
+  </datalist>
+
+  <datalist id="machine-suggestions">
+    <option value="Motor Conveyor #1"></option>
+    <option value="Motor Conveyor #2"></option>
+    <option value="Pompa Air P-101"></option>
+    <option value="Pompa Oli P-202"></option>
+    <option value="Gearbox Crusher"></option>
+    <option value="Blower / Exhaust Fan #1"></option>
+    <option value="Compressor C-01"></option>
+    <option value="Forklift Unit 01"></option>
+    <option value="Mesin Produksi Line A"></option>
+    <option value="Mesin Produksi Line B"></option>
+  </datalist>
+
+  <datalist id="pic-suggestions"></datalist>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite">
+    <span id="toast-icon" class="toast-icon">✓</span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

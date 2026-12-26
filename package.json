@@ -1,0 +1,10 @@
+{
+  "name": "workshop-bearing-and-oil-seal-stock",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Workshop Bearing and Oil Seal Stock — Warehouse Inventory & Real-Time Shared Sync",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
